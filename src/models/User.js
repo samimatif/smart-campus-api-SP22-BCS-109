@@ -7,7 +7,15 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true },
     role: { type: String, enum: ['student', 'admin'], default: 'student' },
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+    toJSON: {
+      transform(_doc, user) {
+        delete user.password;
+        return user;
+      },
+    },
+  }
 );
 
 userSchema.index({ email: 1 }, { unique: true });
